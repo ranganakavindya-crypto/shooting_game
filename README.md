@@ -13,7 +13,7 @@ Parachute into a pine forest, lead your squad and finish one mission after anoth
 | Action | Phone | Computer |
 | --- | --- | --- |
 | Walk | Left thumb | W A S D |
-| Run | Push the stick far up | Shift |
+| Run | Push the stick far up, let go to keep running | Shift |
 | Look | Right thumb | Mouse |
 | Shoot | Automatic, or hold Fire | Left mouse button |
 | Aim | Aim button | Right mouse button |
@@ -29,7 +29,8 @@ Parachute into a pine forest, lead your squad and finish one mission after anoth
 ## Made for phones
 
 - **Move and resize every button** in Settings, or switch the whole layout for left-handed play.
-- **Full screen and sideways** by itself when you press Start, where the phone allows it.
+- **Always sideways.** Even if the phone is held upright, the game turns itself to fill the screen in landscape, on iPhone too.
+- **Full screen** by itself when you press Start, where the phone allows it.
 - **Three graphics levels.** Auto picks one and lowers it if the phone struggles. Save battery limits the game to 30 pictures a second.
 - **Installs like an app and works offline** once it is online on GitHub Pages. On Android, use "Install on this phone" in the menu. On iPhone, open it in Safari and choose Share, then Add to Home Screen.
 - **Short lessons** the first time you play.
@@ -57,7 +58,16 @@ To put it online with GitHub Pages: **Settings > Pages > Deploy from a branch > 
 - `kit.js` has the lists of guns, skins, soldiers, uniforms and hats, with their prices.
 - `game.js` has the enemies, things to build and upgrades at the top. The missions are in the list called `MISSIONS`.
 
-All textures, models and sounds are made by the code. `models.js` holds ready-made copies of the soldiers so phones start faster.
+- `soldiers/` has one file for each person: shape, colours and bumps. `soldiers.js` paints the uniforms on them.
+- `nature.js` has the forest pictures. `screen.js` turns the game sideways on phones.
+
 After changing the game, raise the number in the first line of code in `sw.js` so installed copies update.
 Fonts: Saira Stencil One and Sofia Sans Condensed (SIL Open Font License, see `fonts/OFL.txt`). Progress is saved in the player's own browser.
 3D graphics use [three.js](https://threejs.org) r160 (MIT licence), included as `three.min.js`.
+
+## Credits
+
+- **Soldiers:** [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatar library, MIT licence, Copyright (c) 2020 Microsoft. See `LICENSE-soldiers.txt`. Changed for this game: new poses, lighter shapes and repainted uniforms.
+- **Leaves, grass and soil:** [EZ-Tree](https://github.com/dgreenheck/ez-tree) by Daniel Greenheck, MIT licence. See `LICENSE-nature.txt`.
+- **Bark:** [ambientCG](https://ambientcg.com), CC0.
+- **Guns, buildings, vehicles, sounds and everything else** are made by the code.
