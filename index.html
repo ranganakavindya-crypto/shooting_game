@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1316">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b1316'/><path d='M16 3l6 9h-3l5 7h-3l5 7H6l5-7H8l5-7h-3z' fill='%23dfe8e6'/><rect x='14.5' y='26' width='3' height='4' fill='%23e5342a'/></svg>">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Sofia+Sans+Condensed:wght@500;700;800&display=swap">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,7 +30,8 @@
   <button id="use" hidden><span></span></button>
   <div id="work" hidden><span></span><div class="bar"><i id="workbar"></i></div></div>
   <div id="kit"><button id="heal" aria-label="Use medkit"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><em id="meds">2</em></button><button id="buildbtn" aria-label="Build"><svg viewBox="0 0 24 24"><path d="M4 20l9-9M12 5l3-2 6 6-2 3zM15 8l-3 3"/></svg><em id="scrap">0</em></button></div>
-  <div id="buildmenu" hidden></div><i id="touchmode"></i>
+  <div id="buildmenu" hidden></div>
+  <div id="coach" hidden><i></i><span></span></div><i id="touchmode"></i>
   <div id="pad">
     <button id="fire" aria-label="Fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></button>
     <button id="aim" aria-label="Aim"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L21 21M11 8.5v5M8.5 11h5"/></svg></button>
@@ -49,14 +50,17 @@
       <button id="play" class="big">Start</button>
       <button id="locker" class="wide">Locker <span id="purse"></span></button>
       <div class="trio"><button id="level"></button><button id="settings">Settings</button><button id="how">How to play</button></div>
+      <button id="install" hidden>Install on this phone</button>
       <p id="record"></p>
     </nav>
   </section>
   <section id="panel" class="panel" hidden></section>
   <section id="shop" hidden></section>
 </main>
-<div id="load">Getting your squad ready</div>
+<div id="editbar" hidden><b id="editname"></b><button data-edit="small">Smaller</button><button data-edit="big">Bigger</button><button data-edit="reset">Reset all</button><button data-edit="done">Done</button></div>
+<div id="load"><div>Black Pine<i></i><small>Getting your squad ready</small></div></div>
 <script src="three.min.js"></script>
+<script>if (matchMedia("(pointer:coarse)").matches) document.write('<script src="models.js"><\/script>')</script>
 <script src="kit.js"></script>
 <script src="game.js"></script>
 </body>

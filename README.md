@@ -26,6 +26,14 @@ Parachute into a pine forest, lead your squad and finish one mission after anoth
 | Change gun | Swap button | 1 to 4, or wheel |
 | Third or first person | Eye button | V |
 
+## Made for phones
+
+- **Move and resize every button** in Settings, or switch the whole layout for left-handed play.
+- **Full screen and sideways** by itself when you press Start, where the phone allows it.
+- **Three graphics levels.** Auto picks one and lowers it if the phone struggles. Save battery limits the game to 30 pictures a second.
+- **Installs like an app and works offline** once it is online on GitHub Pages. On Android, use "Install on this phone" in the menu. On iPhone, open it in Safari and choose Share, then Add to Home Screen.
+- **Short lessons** the first time you play.
+
 ## What you can do
 
 - **Eight missions:** steal plans, free a prisoner, hold the base, catch a supply drop, take the village, blow up targets, stop the commander and bring back the power.
@@ -49,5 +57,7 @@ To put it online with GitHub Pages: **Settings > Pages > Deploy from a branch > 
 - `kit.js` has the lists of guns, skins, soldiers, uniforms and hats, with their prices.
 - `game.js` has the enemies, things to build and upgrades at the top. The missions are in the list called `MISSIONS`.
 
-All textures, models and sounds are made by the code. Progress is saved in the player's own browser.
+All textures, models and sounds are made by the code. `models.js` holds ready-made copies of the soldiers so phones start faster.
+After changing the game, raise the number in the first line of code in `sw.js` so installed copies update.
+Fonts: Saira Stencil One and Sofia Sans Condensed (SIL Open Font License, see `fonts/OFL.txt`). Progress is saved in the player's own browser.
 3D graphics use [three.js](https://threejs.org) r160 (MIT licence), included as `three.min.js`.
